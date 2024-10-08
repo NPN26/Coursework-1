@@ -7,15 +7,21 @@ type suit
 
 type card
 
-let validSuit : suit -> bool = failwith "Not implemented"
+(* validSuit : suit -> bool *)
+let validSuit = failwith "Not implemented"
 
-let validCard : suit -> bool = failwith "Not implemented"
+(* validCard : card -> bool *)
+let validCard = failwith "Not implemented"
 
 (* b (3 marks) *)
 
-let parseSuit : string -> suit = failwith "Not implemented"
-let parseCard : string -> card = failwith "Not implemented"
+(* parseSuit : string -> suit *)
+let parseSuit = failwith "Not implemented"
+
+(* parseCard : string -> card *)
+let parseCard = failwith "Not implemented"
 
 (* c (4 marks) *)
 
-let winner : suit option -> card list -> int = failwith "Not implemented"
+(* winner : suit option -> card list -> int *)
+let winner = failwith "Not implemented"

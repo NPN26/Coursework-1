@@ -5,7 +5,7 @@ type suit
 type card
 
 val validSuit : suit -> bool
-val validCard : suit -> bool
+val validCard : card -> bool
 
 val parseSuit : string -> suit
 val parseCard : string -> card

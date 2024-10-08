@@ -13,15 +13,19 @@ type nondesc = rdesc list * rdesc list
 
 (* a (3 marks) *)
 
-let validPict : pict -> bool = failwith "Not implemented"
+(* validPict : pict -> bool *)
+let validPict = failwith "Not implemented"
 
-let validNondesc : nondesc -> bool = failwith "Not implemented"
+(* validNondesc : nondesc -> bool *)
+let validNondesc = failwith "Not implemented"
 
 
 (* b (4 marks) *)
 
-let checkPict : nondesc -> pict -> bool = failwith "Not implemented"
+(* checkPict : nondesc -> pict -> bool *)
+let checkPict = failwith "Not implemented"
 
 (* c (5 marks) *)
 
-let nonSols1d : rdesc -> int -> bool list list = failwith "Not implemented"
+(* nonSols1d : rdesc -> int -> bool list list *)
+let nonSols1d = failwith "Not implemented"
