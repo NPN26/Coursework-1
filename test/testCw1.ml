@@ -1,4 +1,7 @@
+(* If you decide to write your own tests, you may want to uncomment the following line.
+
 open QCheck
+ *)
 
 (* utility functions *)
 

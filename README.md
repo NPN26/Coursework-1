@@ -64,7 +64,7 @@ if you would like to add tests, you can do so by defining `QCheck`
 tests in the `test/testCw1.ml` file, and adding those to the list of
 tests for the appropriate question. In case of difficulties, ask one
 of us for help! Running `dune build` on the freshly forked version of
-the project, you should see a whole bunch of warnings: these signal
+the project, you might see a bunch of warnings: these would signal
 that parameters of the functions that you are to define are not used
 --- and thus should start to go away as you implement your
 solutions. Pushing the project to your fork will automatically compile
