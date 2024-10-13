@@ -61,8 +61,4 @@ let parseCard stringCard =
 (* c (4 marks) *)
 
 (* winner : suit option -> card list -> int *)
-
-(* c (4 marks) *)
-
-(* winner : suit option -> card list -> int *)
 let winner = failwith "Not implemented"
