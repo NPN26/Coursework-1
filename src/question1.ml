@@ -19,12 +19,23 @@ let rec shiftL n xs =
   else match xs with
     | [] -> []
     | h::t -> shiftL (n-1) (append h t);;
+(* Base case: when n = 0 (no shift is needed), return the list as it is.
+   Recursive case: if n > 0, then we match the list xs with the following cases:
+     - If the list is empty, return an empty list.
+     - If the list is not empty, we append the head of the list to the tail of the list and recursively call shiftL with n-1 (to reduce the shift count) and the new list. 
+*)
+
 
 (* shiftR : int -> 'a list -> 'a list *)
 let shiftR n xs = 
   let size = size 0 xs in
   let nLeft = size - n in
     shiftL nLeft xs;;
+(* 
+  Since I don't know how to remove only the last element in a list,
+  I am using the size helper function to get the size and minus it from the n value given as a parameter,
+  Because it will equal the same to shiftL if I minus it 
+*)
 
 (* b *)
 (*
