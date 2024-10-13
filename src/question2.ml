@@ -41,21 +41,22 @@ let parseSuit stringSuit = match stringSuit with
 (* parseCard : string -> card *)
 let parseCard stringCard = 
   let suit = parseSuit (String.sub stringCard 1 1) in
-    let value = int_of_string (String.sub stringCard 0 1) in
+    let value = (String.sub stringCard 0 1) in
       match value with
-      | 1 -> One suit
-      | 2 -> Two suit
-      | 3 -> Three suit
-      | 4 -> Four suit
-      | 5 -> Five suit
-      | 6 -> Six suit
-      | 7 -> Seven suit
-      | 8 -> Eight suit
-      | 9 -> Nine suit
-      | 10 -> Ten suit
-      | 11 -> Jack suit
-      | 12 -> Queen suit
-      | 13 -> King suit
+      | "1" -> One suit
+      | "2" -> Two suit
+      | "3" -> Three suit
+      | "4" -> Four suit
+      | "5" -> Five suit
+      | "6" -> Six suit
+      | "7" -> Seven suit
+      | "8" -> Eight suit
+      | "9" -> Nine suit
+      | "T" -> Ten suit
+      | "A" -> Ace suit
+      | "J" -> Jack suit
+      | "Q" -> Queen suit
+      | "K" -> King suit
       | _ -> failwith "Invalid card";;
 
 (* c (4 marks) *)
