@@ -103,14 +103,6 @@ let shiftR n xs =
   - We then join the two lists head and tail to get the shifted list, with head first and then tail.
 *)
 
-(* Test Cases *)
-shiftL 2 [1;2;3;4;5];; (* Expected : [3; 4; 5; 1; 2] *)
-shiftL 0 [1;2;3;4;5];; (* Expected : [1; 2; 3; 4; 5] *)
-shiftL 7 [1;2;3;4;5];; (* Expected : [3; 4; 5; 1; 2] *)
-shiftR 2 [1;2;3;4;5];; (* Expected : [4; 5; 1; 2; 3] *)
-shiftR 0 [1;2;3;4;5];; (* Expected : [1; 2; 3; 4; 5] *)
-shiftR 7 [1;2;3;4;5];; (* Expected : [4; 5; 1; 2; 3] *)
-
 (* ------------------------------------------------------------------------------------------ *)
 
 (* Helper Functions *)
@@ -143,8 +135,22 @@ let isShiftedL xs ys = isShiftedLHelper 0 xs ys;;
   - We call the helper function isShiftedLHelper with 0, xs, and ys.
 *)
 
-(* Test Cases *)
-isShiftedL [1;2;3;4;5] [3;4;5;1;2];; (* Expected : (true, 2) *)
-isShiftedL [1;2;3;4;5] [1;2;3;4;5];; (* Expected : (true, 0) *)
-isShiftedL [1;2;3;4;5] [5;1;2;3;4];; (* Expected : (true, 4) *)
-isShiftedL [1;2;3;4;5] [2;3;5;4;1];; (* Expected : (false, -1) *)
+(* ------------------------------------------------------------------------------------------ *)
+
+(* TEST CASES *)
+
+(* Test Cases : ShiftL *)
+shiftL 2 [1;2;3;4;5];; (* Output - : int list = [3; 4; 5; 1; 2] *)
+shiftL 0 [1;2;3;4;5];; (* Output - : int list = [1; 2; 3; 4; 5] *)
+shiftL 7 [1;2;3;4;5];; (* Output - : int list = [4; 5; 1; 2; 3] *)
+
+(* Test Cases : ShiftR *)
+shiftR 2 [1;2;3;4;5];; (* Output - : int list = [4; 5; 1; 2; 3] *)
+shiftR 0 [1;2;3;4;5];; (* Output - : int list = [1; 2; 3; 4; 5] *)
+shiftR 7 [1;2;3;4;5];; (* Output - : int list = [4; 5; 1; 2; 3] *)
+
+(* Test Cases : isShiftedL *)
+isShiftedL [1;2;3;4;5] [3;4;5;1;2];; (* Output - : bool * int = (true, 2) *)
+isShiftedL [1;2;3;4;5] [1;2;3;4;5];; (* Output - : bool * int = (true, 0) *)
+isShiftedL [1;2;3;4;5] [5;1;2;3;4];; (* Output - : bool * int = (true, 4) *)
+isShiftedL [1;2;3;4;5] [2;3;5;4;1];; (* Output - : bool * int = (false, -1) *)

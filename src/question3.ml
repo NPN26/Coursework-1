@@ -74,10 +74,6 @@ let validNondesc ((row,column):nondesc) : bool =
   - We check if all elements in the row and column descriptions are greater than or equal to 0.
 *)
 
-(* Test Cases *)
-validPict [[true;false;true];[false;true;false]];; (* expected : true *)
-validNondesc ([[1]; [2]; [1; 2]; [3]], [[2]; [1; 1]; [3]; [2]]);; (* expected : true *)
-
 (* ------------------------------------------------------------------------------------------ *)
 
 (** Helper Functions **)
@@ -284,15 +280,6 @@ let checkPict ((row_descs, col_descs): nondesc) (p: pict): bool =
   - We check if all columns in the picture satisfy the column descriptions.
 *)
 
-
-let pict1 = [[false;true;false;false];[false;false;true;true];[true;false;true;true];[true;true;true;false]];;
-let desc1 = ([[1]; [2]; [1; 2]; [3]], [[2]; [1; 1]; [3]; [2]]);;
-checkPict desc1 pict1;; (* expected : true *)
-
-let pict2 = [[false;true;false;false];[false;false;true;true];[true;false;true;true];[true;true;true;false]];;
-let desc2 = ([[1]; [2]; [1; 2]; [3]], [[2]; [1; 1]; [3]; [2; 1]]);;
-checkPict desc2 pict2;; (* expected : false , cause the last column does not satisfy the column description *)
-
 (* ------------------------------------------------------------------------------------------ *)
 
 (* Helper Functions *)
@@ -378,5 +365,26 @@ let nonSols1d (row_desc: rdesc) (column_count : int) : pict =
   - We filter the combinations to get all possible solutions that satisfy the row description.
 *)
 
-(* Test Cases *)
-nonSols1d [1; 2] 5;; (* expected : [[false; true; false; true; true]; [true; false; false; true; true]; [true; false; true; true; false]] *)
+(* ------------------------------------------------------------------------------------------ *)
+
+(* TEST CASES *)
+
+(* Test Cases : validPict *)
+validPict [[true;false;true];[false;true;false]];; (* Output - : bool = true *)
+validPict [[true;false;true];[false;true]];; (* Output - : bool = false *)
+(* validPict [[true;false;true];[false;true;1]];; (* Output Error: This expression has type int but an expression was expected of type bool *) *)
+
+(* Test Cases : validNondesc *)
+validNondesc ([[1]; [2]; [1; 2]; [3]], [[2]; [1; 1]; [3]; [2]]);; (* Output - : bool = true *)
+validNondesc ([[1]; [2]; [1; 2]; [3]], [[2]; [1; 1]; [3]; [-2]]);; (* Output - : bool = false *)
+validNondesc ([[1]; [2]; [1; 2]; [3]], [[2]; [1; 1]; [-2]]);; (* Output - : bool = false *)
+
+(* Test Cases : checkPict *)
+checkPict ([[1]; [2]; [1; 2]; [3]], [[2]; [1; 1]; [3]; [2]]) [[false;true;false;false];[false;false;true;true];[true;false;true;true];[true;true;true;false]];; (* Output - : bool = true *)
+checkPict ([[1]; [2]; [1; 2]; [3]], [[2]; [1; 1]; [3]; [2; 1]]) [[false;true;false;false];[false;false;true;true];[true;false;true;true];[true;true;true;false]];; (* Output - : bool = false *)
+
+(* Test Cases : nonSols1d *)
+nonSols1d [1;1] 4;; (* Output - : pict = [[false; true; false; true]; [true; false; false; true]; [true; false; true; false]] *)
+nonSols1d [1; 2] 4;; (* Output - : pict = [[true; false; true; true]] *)
+nonSols1d [1; 2] 3;; (* Output - : pict = [] *)
+nonSols1d [3] 2;; (* Output - : pict = [] *)

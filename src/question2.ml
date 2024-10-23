@@ -37,11 +37,6 @@ let validCard card = match card with
   - If both the rank and suit are valid, we return true.
 *)
 
-(* Test Cases *)
-validSuit Heart;; (* Expected: true *)
-validRank Ace;; (* Expected: true *)
-validCard (Ace,Heart);; (* Expected: true *)
-
 (* ------------------------------------------------------------------------------------------ *)
 
 (* b (3 marks) *)
@@ -83,28 +78,16 @@ let parseRank stringRank = match stringRank with
 
 (* parseCard : string -> card *)
 let parseCard stringCard = 
-  let suit = parseSuit (String.sub stringCard 1 1) in
-  let rank = parseRank (String.sub stringCard 0 1) in
-  (rank,suit);;
+  if String.length stringCard > 2 then failwith "Invalid card"
+  else
+    let suit = parseSuit (String.sub stringCard 1 1) in
+    let rank = parseRank (String.sub stringCard 0 1) in
+    (rank,suit);;
 (* How it works:
   - We get the suit by calling parseSuit with the second character of the stringCard.
   - We get the rank by calling parseRank with the first character of the stringCard.
   - We return the tuple of rank and suit.
 *)
-
-(* Test Cases *)
-parseSuit "H";; (* Expected: Heart *)
-parseSuit "D";; (* Expected: Diamond *)
-parseCard "2H";; (* Expected: (Two, Heart) *)
-parseCard "QD";; (* Expected: (Queen, Diamond) *)
-
-(* Fail Cases (Uncomment to run and see error) *)
-(* parseSuit "X";; *)
-(* Expected: Exception: Invalid suit *)
-(* parseCard "1H";; *)
-(* Expected: Exception: Invalid rank *)
-(* parseCard "2X";; *)
-(* Expected: Exception: Invalid suit *)
 
 (* ------------------------------------------------------------------------------------------ *)
 
@@ -225,13 +208,34 @@ let winner trumpSuit cardList =
   - If the trumpSuit is Some suit, we call cardListHelperT with the initial highest rank value 1, the trump suit, false for isTrumpCard, the initial highest rank index 0, the initial index 0, and the parsed cardList.
 *)
 
-(* Test Cases *)
-winner (Some Heart) [(Ace,Heart);(Jack,Spade);(Ten,Diamond);(King,Club)];;
-(* Expected: 0  (Ace,Heart) *)
-winner (Some Spade) [(Ace,Heart);(Jack,Spade);(Ten,Diamond);(King,Club)];;
-(* Expected: 1  (Jack,Spade) *)
-winner (Some Heart) [(Ace,Heart);(Jack,Spade);(Ten,Diamond);(King,Club);(Three,Heart)];;
-(* Expected: 4  (Three,Heart) *)
-winner None [(Ace,Heart);(Jack,Spade);(Ten,Diamond);(King,Club)];;
-(* Expected: 3 (King,Club) *)
+(* ------------------------------------------------------------------------------------------ *)
+
+(* TEST CASES *)
+
+(* Test Cases : validSuit *)
+validSuit Heart;; (* Output - : bool = true *) 
+validSuit Diamond;; (* Output - : bool = true *)
+(* validSuit Ace;; (* Output Error: This variant expression is expected to have type suit, There is no constructor Ace within type suit *) *)
+
+(* Test Cases : validCard *)
+validCard (Ace,Heart);; (* Output - : bool = true *)
+validCard (Jack,Spade);; (* Output - : bool = true *)
+(* validCard (2,Club);; (* Output Error: This expression has type int but an expression was expected of type rank *) *)
+
+(* Test Cases : parseSuit *)
+parseSuit "H";; (* Output - : suit = Heart *)
+parseSuit "D";; (* Output - : suit = Diamond *)
+(* parseSuit "X";; (* Output Exception: Failure "Invalid suit". *) *)
+
+(* Test Cases : parseCard *)
+parseCard "2H";; (* Output - : card = (Two, Heart) *) 
+parseCard "QD";; (* Output - : card = (Queen, Diamond) *)
+(* parseCard "10H";; (* Output Exception: Failure "Invalid card". *) *)
+(* parseCard "2X";; (* Output Exception: Failure "Invalid suit". *) *)
+
+(* Test Cases : Winner *)
+winner (Some Heart) [(Ace,Heart);(Jack,Spade);(Ten,Diamond);(King,Club)];; (* Output - : int = 0 *)
+winner (Some Spade) [(Ace,Heart);(Jack,Spade);(Ten,Diamond);(King,Club)];; (* Output - : int = 1 *)
+winner (Some Heart) [(Ace,Heart);(Jack,Spade);(Ten,Diamond);(King,Club);(Three,Heart)];; (* Output - : int = 4 *)
+winner None [(Ace,Heart);(Jack,Spade);(Ten,Diamond);(King,Club)];; (* Output - : int = 3 *)
 
