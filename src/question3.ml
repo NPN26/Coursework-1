@@ -1,5 +1,22 @@
 (** CW1, QUESTION 3 **)
 
+(* 👻 Beware, brave assessor, for ye have ventured into the haunted land of OCaml! 🎃
+   Here lurk shadows of recursive lists and spectral boolean grids, waiting to ensnare
+   the unwary. As ye traverse this cursed land, ye shall find functions with cryptic 
+   incantations, conjured to validate grids, count ghostly rows, and decipher nonogram riddles. 🕸️
+
+   With each recursive call and list traversal, we venture deeper into the land of confusion, 
+   where even the bravest tremble before the mighty nonogram.
+
+   But beware! 🦇 Should yer lists be uneven, or yer booleans turn to cursed integers, 
+   the spirits of runtime errors will rise, and the horror of ill-typed expressions shall befall ye! 
+   Heed this warning, mortal, for only the bravest shall survive to see the program terminate! 💀
+
+   Tread carefully, and may yer output be true... or face the eternal debugging purgatory!
+   But fear not, for we shall emerge victorious... hopefully before the deadline.
+*)
+
+
 (* The type of (black-and-white) pictures *)
 type pict = bool list list 
 
