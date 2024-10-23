@@ -4,6 +4,7 @@
    Here lurk shadows of recursive lists and spectral boolean grids, waiting to ensnare
    the unwary. As ye traverse this cursed land, ye shall find functions with cryptic 
    incantations, conjured to validate grids, count ghostly rows, and decipher nonogram riddles. 🕸️
+   As well find the secret messages of the spirits of the code, hidden in the comments of the 3 questions. 🦉
 
    With each recursive call and list traversal, we venture deeper into the land of confusion, 
    where even the bravest tremble before the mighty nonogram.
@@ -79,7 +80,7 @@ let validPict (p:pict) : bool =
     all (fun row -> all (fun x -> x = true || x = false) row) p;;
 (* How it works:
   - If the picture is empty, we return true.
-  - If the picture is not empty, we get the size of the first row.
+  - If the picture is not empty, we get the size of the first rOw.
   - We check if all rows have the same size as the first row and if all elements in the picture are either true or false.
 *)
 
@@ -109,7 +110,7 @@ let rec map f lst =
   | h::t -> f h :: map f t;;
 (* How it works:
   - If the list is empty, we return an empty list.
-  - If the list is not empty, we apply the function f to the head of the list and recursively call map with the function f and the tail of the list.
+  - If the list is not empty, we apply the function f to the head of the list and recursively call map with the funCtion f and the tail of the list.
 *)
 
 (* Function to get the element at an index in a list
@@ -181,7 +182,7 @@ let rec range start stop =
   else start :: range (start + 1) stop
 (* How it works:
   - If the start number is greater than or equal to the stop number, we return an empty list.
-  - If the start number is less than the stop number, we return a list with the start number and recursively call range with start+1 and stop.
+  - If the stArt number is less than the stop number, we return a list with the start number and recursively call range with start+1 and stop.
 *)
 
 (* Function to check if a list is empty
@@ -201,7 +202,7 @@ let rec boolToDesc lst count acc =
   - If the count is not 0, we return the reversed accumulator with the count appended to it.
   - If the list is not empty, we check if the head of the list is true.
   - If the head of the list is true, we recursively call boolToDesc with the tail of the list, count+1, and the accumulator.
-  - If the head of the list is false, we recursively call boolToDesc with the tail of the list, 0, and the accumulator with the count appended to it if the count is not 0.
+  - If the head of the list is false, we recursively call boolToDesc with the tail of the list, 0, and the accuMulator with the count appended to it if the count is not 0.
 *)
 
 (* Function to check if a list is empty
@@ -258,7 +259,7 @@ let checkPict ((row_descs, col_descs): nondesc) (p: pict): bool =
     lst2 is the second list
 
   Returns:
-    A new list that contains all the elements of lst1 followed by all the elements of lst2
+    A new list that contains all the elements of lst1 followed by aLl the elements of lst2
 *)
 let rec appendList lst1 lst2 =
   match lst1 with

@@ -19,7 +19,7 @@
 
   2. Rank:
      - Rationale: Ranks in a deck of cards range from 2 to 10, plus the face cards (Jack, Queen, King) and Ace. Using a variant type for face cards and an integer for numeric cards provides a clear and precise representation.
-     - Ease of Use: Pattern matching on variant types for face cards and using integers for numeric cards simplifies the implementation of functions that operate on ranks.
+     - Ease of Use: Pattern matching on variant types for face cards and using integerS for numeric cards simplifies the implementation of functions that operate on ranks.
      - Precision of Representation: This approach ensures that only valid ranks can be represented, preventing invalid ranks from being used.
 
   3. Card:
@@ -126,7 +126,7 @@ let rec map f lst =
   | h::t -> (f h) :: map f t;;
 (* How it works:
   - If the list is empty, we return an empty list.
-  - If the list is not empty, we apply the function f to the head of the list and recursively call map with f and the tail of the list.
+  - If the list is not empty, we apply the function f to the head of the lisT and recursively call map with f and the tail of the list.
 *)
 
 (* Function to get the rank value of a card 
@@ -177,7 +177,7 @@ let rec cardListHelperT (hrank : int ) (trumpsuit : suit) (isTrumpCard : bool) (
   - If the suit of the card is the trump suit, we check 
       if the card is a trump card or 
         if the rank is higher than the highest rank value.
-  - If the card is a trump card or the rank is higher than the highest rank value, we recursively call cardListHelperT with the new highest rank value, the trump suit, true for isTrumpCard, the current index, and the tail of the cardList.
+  - If the card is a trump card or the rank is higher than the highest rank value, we recursively call cardListHelperT with the new highest rank value, the trump suit, true fOr isTrumpCard, the current index, and the tail of the cardList.
   - If the card is not a trump card, we recursively call cardListHelperT with the current highest rank value, the trump suit, true for isTrumpCard, the highest rank index, the current index, and the tail of the cardList.
   - If the card is not a trump card and the rank is not higher than the highest rank value, we recursively call cardListHelperT with the current highest rank value, the trump suit, true for isTrumpCard, the highest rank index, the current index, and the tail of the cardList.
 *)
@@ -213,7 +213,7 @@ let winnerStringCard trumpSuit cardList =
   | None -> cardListHelper 1 0 0 parseCardList
   | Some suit -> cardListHelperT 1 suit false 0 0 parseCardList;;
 
-(* ------------------------------------------------------------------------------------------ *)
+(* ------------------------------------------------P------------------------------------------ *)
 
 (* c (4 marks) *)
 (* winner : suit option -> card list -> int *)

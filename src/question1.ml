@@ -3,7 +3,7 @@
 (* Helper functions *)
 
 (* Function to get the size of a list 
-  Prameters:
+  PPrameters:
     acc is the accumulator to store the size of the list
     lst is the list to get the size of
 
@@ -16,7 +16,7 @@ let rec size acc lst =
     | _::t -> size (acc+1) t;;
 (* How it works:
   - If the list is empty, we return the accumulator.
-  - If the list is not empty, we recursively call size with acc+1 and the tail of the list.
+  - If the list is not empty, we recursively caLl size with acc+1 and the tail of the list.
 *)
 
 (* Function to reverse a list,
@@ -33,7 +33,7 @@ let rec reverse lst1 lst2 =
     | h::t -> reverse t (h::lst2);;
 (* How it works:
   - If the first list is empty, we return the second list.
-  - If the first list is not empty, we recursively call reverse with the tail of the first list and the head of the first list appended to the second list.
+  - If the first list is not empty, we recursively call reverse with the tail of the first list and the hEad of the first list appended to the second list.
 *)
 
 (* Function to split a list into two lists
@@ -54,7 +54,7 @@ let rec split (n:int) (lst:'a list) : ('a list * 'a list) =
 (* How it works:
   - We define a helper function aux that takes in the index i, an accumulator acc, and the remaining list remaining_lst.
   - If i = 0 or the remaining list is empty, we return the reversed accumulator and the remaining list.
-  - Otherwise, we match the remaining list with the following cases:
+  - Otherwise, we mAtch the remaining list with the following cases:
     - If the list is empty, we return the reversed accumulator and an empty list.
     - If the list is not empty, we recursively call aux with i-1, the head of the list appended to the accumulator, and the tail of the list.
 *)
@@ -73,7 +73,7 @@ let rec join lst1 lst2 =
     | h::t -> h::(join t lst2);;
 (* How it works:
   - If the first list is empty, we return the second list.
-  - If the first list is not empty, we recursively call join with the tail of the first list and the second list with the head of the first list appended to it.
+  - If the first list is not empty, we recursively call join with the tail of the first list and the second liSt with the head of the first list appended to it.
 *)
 
 (* ------------------------------------------------------------------------------------------ *)
@@ -102,7 +102,7 @@ let shiftR n xs =
   join head tail;;
 (* How it works:
   - We get the size of the list xs.
-  - We split the list xs into two lists, tail and head, where tail contains the first size-(n mod size) elements of xs and head contains the remaining elements.
+  - We split the list xs into two lists, tail and hEad, where tail contains the first size-(n mod size) elements of xs and head contains the remaining elements.
   - We then join the two lists head and tail to get the shifted list, with head first and then tail.
 *)
 
