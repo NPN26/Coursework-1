@@ -78,56 +78,7 @@ let validNondesc ((row,column):nondesc) : bool =
 
 (** Helper Functions **)
 
-(* Function to append an element to a list
-  Parameters:
-    x is the element to append
-    lst is the list to append to
-
-  Returns:
-    The list with the element appended to it
-*)
-let rec append x lst =
-  match lst with
-  | [] -> [x]
-  | h::t -> h::(append x t) ;;
-(* How it works:
-  - If the list is empty, we return a list with the element x.
-  - If the list is not empty, we recursively call append with the element x and the tail of the list.
-*)
-
-(* Function to get the first element of a list
-  Parameters:
-    lst is the list to get the first element of
-
-  Returns:
-    The first element of the list
-*)
-let firstEle lst = 
-  match lst with
-  | [] -> failwith "Empty list"
-  | h::_ -> h;;
-(* How it works:
-  - If the list is empty, we raise an exception.
-  - If the list is not empty, we return the first element of the list.
-*)
-
-(* Function to get the tail of a list
-  Parameters:
-    lst is the list to get the tail of
-
-  Returns:
-    The tail of the list
-*)
-let tl lst = 
-  match lst with
-  | [] -> []
-  | _::t -> t;;
-(* How it works:
-  - If the list is empty, we return an empty list.
-  - If the list is not empty, we return the tail of the list.
-*)
-
-(* Function to map a function to a list
+(* Function to update every element in a list
   Parameters:
     f is the function to map
     lst is the list to map the function to
@@ -200,7 +151,7 @@ let rec all2 p l1 l2 =
   - If the lists are not the same size, we return false.
 *)
 
-(* Function to get the range of numbers from start to stop
+(* Function to create a list of numbers from start to stop
   Parameters:
     start is the starting number
     stop is the stopping number
@@ -244,10 +195,10 @@ let rec boolToDesc lst count acc =
     True if the list is empty, false otherwise
 *)
 let checkRow (desc: rdesc) (row: bool list): bool =
-  all2 (fun x y -> x = y) desc (if boolToDesc row 0 [] = [] then [0] else boolToDesc row 0 []) && 
-  all2 (fun x y -> x = y) (if boolToDesc row 0 [] = [] then [0] else boolToDesc row 0 []) desc;;
+  let rowDesc = if boolToDesc row 0 [] = [] then [0] else boolToDesc row 0 [] in
+  desc = rowDesc
 (* How it works:
-  - We check if all elements in the row description are equal to the row.
+  - We check if all elements in the row description are equal to the bool row.
   - We check if all elements in the row are equal to the row description.
 *)
 
@@ -283,22 +234,6 @@ let checkPict ((row_descs, col_descs): nondesc) (p: pict): bool =
 (* ------------------------------------------------------------------------------------------ *)
 
 (* Helper Functions *)
-
-(* Function to get the power of a number
-  Parameters:
-    x is the base
-    y is the exponent
-
-  Returns:
-    x raised to the power of y
-*)
-let rec pow x y =
-  if y = 0 then 1
-  else x * pow x (y-1);;
-(* How it works:
-  - If the exponent is 0, we return 1.
-  - If the exponent is not 0, we return the base multiplied by the base raised to the power of the exponent-1.
-*)
 
 (* Function to append two lists
   Parameters:
@@ -377,7 +312,7 @@ validPict [[true;false;true];[false;true]];; (* Output - : bool = false *)
 (* Test Cases : validNondesc *)
 validNondesc ([[1]; [2]; [1; 2]; [3]], [[2]; [1; 1]; [3]; [2]]);; (* Output - : bool = true *)
 validNondesc ([[1]; [2]; [1; 2]; [3]], [[2]; [1; 1]; [3]; [-2]]);; (* Output - : bool = false *)
-validNondesc ([[1]; [2]; [1; 2]; [3]], [[2]; [1; 1]; [-2]]);; (* Output - : bool = false *)
+validNondesc ([[1]; [2]; [1; 2]; [3]], [[2]; [1; 1]; [3]]);; (* Output - : bool = true *)
 
 (* Test Cases : checkPict *)
 checkPict ([[1]; [2]; [1; 2]; [3]], [[2]; [1; 1]; [3]; [2]]) [[false;true;false;false];[false;false;true;true];[true;false;true;true];[true;true;true;false]];; (* Output - : bool = true *)

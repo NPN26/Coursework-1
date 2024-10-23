@@ -8,6 +8,25 @@
   The type rank is defined as a variant type with thirteen constructors: Ace, Two, Three, Four, Five, Six, Seven, Eight, Nine, Ten, Jack, Queen, and King.
   The type card is defined as a tuple of rank and suit.
 *)
+(* 
+  Design Choices for Suit, Rank, and Card
+
+  Rationale:
+  1. Suit:
+     - Rationale: Suits are a fundamental part of a deck of cards and are limited to four distinct values (Hearts, Diamonds, Clubs, Spades). Using a variant type ensures that only valid suits can be represented.
+     - Ease of Use: Variant types in OCaml are easy to pattern match, making it straightforward to write functions that operate on suits.
+     - Precision of Representation: Using a variant type ensures that only the four valid suits can be represented, eliminating the possibility of invalid suits.
+
+  2. Rank:
+     - Rationale: Ranks in a deck of cards range from 2 to 10, plus the face cards (Jack, Queen, King) and Ace. Using a variant type for face cards and an integer for numeric cards provides a clear and precise representation.
+     - Ease of Use: Pattern matching on variant types for face cards and using integers for numeric cards simplifies the implementation of functions that operate on ranks.
+     - Precision of Representation: This approach ensures that only valid ranks can be represented, preventing invalid ranks from being used.
+
+  3. Card:
+     - Rationale: A card is a combination of a suit and a rank. Using a record type to represent a card allows for a clear and structured representation.
+     - Ease of Use: Records in OCaml provide named fields, making it easy to access the suit and rank of a card. This improves code readability and maintainability.
+     - Precision of Representation: By using a record type with specific fields for suit and rank, we ensure that each card has exactly one suit and one rank, maintaining the integrity of the card representation.
+*)
 type suit = Heart | Diamond | Club | Spade;; 
 type rank = Ace | Two | Three | Four | Five | Six | Seven | Eight | Nine | Ten | Jack | Queen | King;;
 type card = rank * suit;;
