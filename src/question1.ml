@@ -81,7 +81,8 @@ let rec join lst1 lst2 =
 (* a *)
 (* shiftL : int -> 'a list -> 'a list *)
 let rec shiftL n xs = 
-  let size = size 0 xs in 
+  if (n < 0) then failwith "Invalid shift value"
+  else let size = size 0 xs in 
     let (tail,head) = split (n mod size) xs in
     join head tail;;
 (* How it works:
@@ -94,6 +95,8 @@ let rec shiftL n xs =
 
 (* shiftR : int -> 'a list -> 'a list *)
 let shiftR n xs = 
+  if (n < 0) then failwith "Invalid shift value"
+  else
   let size = size 0 xs in 
   let (tail,head) = split (size-(n mod size)) xs in
   join head tail;;
@@ -142,12 +145,14 @@ let isShiftedL xs ys = isShiftedLHelper 0 xs ys;;
 (* Test Cases : ShiftL *)
 shiftL 2 [1;2;3;4;5];; (* Output - : int list = [3; 4; 5; 1; 2] *)
 shiftL 0 [1;2;3;4;5];; (* Output - : int list = [1; 2; 3; 4; 5] *)
-shiftL 7 [1;2;3;4;5];; (* Output - : int list = [4; 5; 1; 2; 3] *)
+shiftL 7 [1;2;3;4;5];; (* Output - : int list = [3; 4; 5; 1; 2] *)
+(* shiftL (-3) [1;2;3;4;5];; (* Output Exception: Failure "Invalid shift value". *) *)
 
 (* Test Cases : ShiftR *)
 shiftR 2 [1;2;3;4;5];; (* Output - : int list = [4; 5; 1; 2; 3] *)
 shiftR 0 [1;2;3;4;5];; (* Output - : int list = [1; 2; 3; 4; 5] *)
 shiftR 7 [1;2;3;4;5];; (* Output - : int list = [4; 5; 1; 2; 3] *)
+shiftR (-3) [1;2;3;4;5];; (* Output Exception: Failure "Invalid shift value". *)
 
 (* Test Cases : isShiftedL *)
 isShiftedL [1;2;3;4;5] [3;4;5;1;2];; (* Output - : bool * int = (true, 2) *)
