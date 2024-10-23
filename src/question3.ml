@@ -74,6 +74,10 @@ let validNondesc ((row,column):nondesc) : bool =
   - We check if all elements in the row and column descriptions are greater than or equal to 0.
 *)
 
+(* Test Cases *)
+validPict [[true;false;true];[false;true;false]];; (* expected : true *)
+validNondesc ([[1]; [2]; [1; 2]; [3]], [[2]; [1; 1]; [3]; [2]]);; (* expected : true *)
+
 (* ------------------------------------------------------------------------------------------ *)
 
 (** Helper Functions **)
@@ -283,7 +287,11 @@ let checkPict ((row_descs, col_descs): nondesc) (p: pict): bool =
 
 let pict1 = [[false;true;false;false];[false;false;true;true];[true;false;true;true];[true;true;true;false]];;
 let desc1 = ([[1]; [2]; [1; 2]; [3]], [[2]; [1; 1]; [3]; [2]]);;
-checkPict desc1 pict1;;
+checkPict desc1 pict1;; (* expected : true *)
+
+let pict2 = [[false;true;false;false];[false;false;true;true];[true;false;true;true];[true;true;true;false]];;
+let desc2 = ([[1]; [2]; [1; 2]; [3]], [[2]; [1; 1]; [3]; [2; 1]]);;
+checkPict desc2 pict2;; (* expected : false , cause the last column does not satisfy the column description *)
 
 (* ------------------------------------------------------------------------------------------ *)
 
@@ -369,3 +377,6 @@ let nonSols1d (row_desc: rdesc) (column_count : int) : pict =
   - We generate all possible combinations of the list of booleans.
   - We filter the combinations to get all possible solutions that satisfy the row description.
 *)
+
+(* Test Cases *)
+nonSols1d [1; 2] 5;; (* expected : [[false; true; false; true; true]; [true; false; false; true; true]; [true; false; true; true; false]] *)
