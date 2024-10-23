@@ -3,7 +3,6 @@
 (* a (3 marks) *)
 
 (* Provide definitions below! Remember to include comments to justify your solutions. *)
-  
 (*
   The type suit is defined as a variant type with four constructors: Heart, Diamond, Club, and Spade.
   The type rank is defined as a variant type with thirteen constructors: Ace, Two, Three, Four, Five, Six, Seven, Eight, Nine, Ten, Jack, Queen, and King.
@@ -37,6 +36,13 @@ let validCard card = match card with
   - We check if the rank r and suit s are valid.
   - If both the rank and suit are valid, we return true.
 *)
+
+(* Test Cases *)
+validSuit Heart;; (* Expected: true *)
+validRank Ace;; (* Expected: true *)
+validCard (Ace,Heart);; (* Expected: true *)
+
+(* ------------------------------------------------------------------------------------------ *)
 
 (* b (3 marks) *)
 
@@ -86,7 +92,21 @@ let parseCard stringCard =
   - We return the tuple of rank and suit.
 *)
 
-(* c (4 marks) *)
+(* Test Cases *)
+parseSuit "H";; (* Expected: Heart *)
+parseSuit "D";; (* Expected: Diamond *)
+parseCard "2H";; (* Expected: (Two, Heart) *)
+parseCard "QD";; (* Expected: (Queen, Diamond) *)
+
+(* Fail Cases (Uncomment to run and see error) *)
+(* parseSuit "X";; *)
+(* Expected: Exception: Invalid suit *)
+(* parseCard "1H";; *)
+(* Expected: Exception: Invalid rank *)
+(* parseCard "2X";; *)
+(* Expected: Exception: Invalid suit *)
+
+(* ------------------------------------------------------------------------------------------ *)
 
 (* Helper functions :D *)
 
@@ -185,16 +205,33 @@ let rec cardListHelper (hrank : int ) (hrankIndex : int) (index : int) (cardList
   - If the rank of the card is not higher than the highest rank value, we recursively call cardListHelper with the current highest rank value, the highest rank index, the current index, and the tail of the cardList.
 *)
 
-(* winner : suit option -> card list -> int *)
-let winner trumpSuit cardList = 
+let winnerStringCard trumpSuit cardList = 
   let parseCardList = map parseCard cardList in
   match trumpSuit with
   | None -> cardListHelper 1 0 0 parseCardList
   | Some suit -> cardListHelperT 1 suit false 0 0 parseCardList;;
+
+(* ------------------------------------------------------------------------------------------ *)
+
+(* c (4 marks) *)
+(* winner : suit option -> card list -> int *)
+let winner trumpSuit cardList =
+  match trumpSuit with
+  | None -> cardListHelper 1 0 0 cardList
+  | Some suit -> cardListHelperT 1 suit false 0 0 cardList;;
 (* How it works:
-  - We map the parseCard function to each element of the cardList to get a list of cards.
   - We match the trumpSuit with the option type.
   - If the trumpSuit is None, we call cardListHelper with the initial highest rank value 1, the initial highest rank index 0, the initial index 0, and the parsed cardList.
   - If the trumpSuit is Some suit, we call cardListHelperT with the initial highest rank value 1, the trump suit, false for isTrumpCard, the initial highest rank index 0, the initial index 0, and the parsed cardList.
 *)
+
+(* Test Cases *)
+winner (Some Heart) [(Ace,Heart);(Jack,Spade);(Ten,Diamond);(King,Club)];;
+(* Expected: 0  (Ace,Heart) *)
+winner (Some Spade) [(Ace,Heart);(Jack,Spade);(Ten,Diamond);(King,Club)];;
+(* Expected: 1  (Jack,Spade) *)
+winner (Some Heart) [(Ace,Heart);(Jack,Spade);(Ten,Diamond);(King,Club);(Three,Heart)];;
+(* Expected: 4  (Three,Heart) *)
+winner None [(Ace,Heart);(Jack,Spade);(Ten,Diamond);(King,Club)];;
+(* Expected: 3 (King,Club) *)
 

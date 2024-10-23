@@ -1,5 +1,7 @@
 (** Question 1 **)
 
+(* Helper functions *)
+
 (* Function to get the size of a list 
   Prameters:
     acc is the accumulator to store the size of the list
@@ -74,13 +76,18 @@ let rec join lst1 lst2 =
   - If the first list is not empty, we recursively call join with the tail of the first list and the second list with the head of the first list appended to it.
 *)
 
+(* ------------------------------------------------------------------------------------------ *)
+
 (* a *)
 (* shiftL : int -> 'a list -> 'a list *)
 let rec shiftL n xs = 
-  let (tail,head) = split n xs in
-  join head tail;;
+  let size = size 0 xs in 
+    let (tail,head) = split (n mod size) xs in
+    join head tail;;
 (* How it works:
-  - We split the list xs into two lists, tail and head, where tail contains the first n elements of xs and head contains the remaining elements.
+  - We get the size of the list xs.
+  - We split the list xs into two lists, tail and head, where tail contains the first n mod size elements of xs and head contains the remaining elements.
+    we used n mod size because n mod size elements are left after shifting n elements to the left.
   - We then join the two lists head and tail to get the shifted list, with head first and then tail.
 *)
 
@@ -88,17 +95,26 @@ let rec shiftL n xs =
 (* shiftR : int -> 'a list -> 'a list *)
 let shiftR n xs = 
   let size = size 0 xs in 
-  let (tail,head) = split (size-n) xs in
+  let (tail,head) = split (size-(n mod size)) xs in
   join head tail;;
 (* How it works:
   - We get the size of the list xs.
-  - We split the list xs into two lists, tail and head, where tail contains the first size-n elements of xs and head contains the remaining elements.
-    we used size-n because size-n elements are left after shifting n elements to the right.
-  - We then join the two lists head and tail to get the shifted list, with tail first and then head.
+  - We split the list xs into two lists, tail and head, where tail contains the first size-(n mod size) elements of xs and head contains the remaining elements.
+  - We then join the two lists head and tail to get the shifted list, with head first and then tail.
 *)
 
+(* Test Cases *)
+shiftL 2 [1;2;3;4;5];; (* Expected : [3; 4; 5; 1; 2] *)
+shiftL 0 [1;2;3;4;5];; (* Expected : [1; 2; 3; 4; 5] *)
+shiftL 7 [1;2;3;4;5];; (* Expected : [3; 4; 5; 1; 2] *)
+shiftR 2 [1;2;3;4;5];; (* Expected : [4; 5; 1; 2; 3] *)
+shiftR 0 [1;2;3;4;5];; (* Expected : [1; 2; 3; 4; 5] *)
+shiftR 7 [1;2;3;4;5];; (* Expected : [4; 5; 1; 2; 3] *)
 
-(* b *)
+(* ------------------------------------------------------------------------------------------ *)
+
+(* Helper Functions *)
+
 (* Function to check if a list is shifted to the left
   Parameters:
     n is the number of shifts
@@ -118,8 +134,17 @@ let rec isShiftedLHelper n xs ys =
   - Otherwise, we recursively call isShiftedLHelper with n+1, xs, and ys.
 *)
 
+(* ------------------------------------------------------------------------------------------ *)
+
+(* b *)
 (* isShiftedL : 'a list -> 'a list -> bool * int *)
 let isShiftedL xs ys = isShiftedLHelper 0 xs ys;;
 (* How it works:
   - We call the helper function isShiftedLHelper with 0, xs, and ys.
 *)
+
+(* Test Cases *)
+isShiftedL [1;2;3;4;5] [3;4;5;1;2];; (* Expected : (true, 2) *)
+isShiftedL [1;2;3;4;5] [1;2;3;4;5];; (* Expected : (true, 0) *)
+isShiftedL [1;2;3;4;5] [5;1;2;3;4];; (* Expected : (true, 4) *)
+isShiftedL [1;2;3;4;5] [2;3;5;4;1];; (* Expected : (false, -1) *)
