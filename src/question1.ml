@@ -91,7 +91,11 @@ let rec shiftL n xs =
     we used n mod size because n mod size elements are left after shifting n elements to the left.
   - We then join the two lists head and tail to get the shifted list, with head first and then tail.
 *)
-
+(* The number of recursive calls depends on the value of n. If n is greater than the size of the list, the function will call itself recursively with n mod size as the new value of n. 
+  This is because shifting n elements to the left is equivalent to shifting n mod size elements to the left.
+  - The function will keep calling itself recursively until n is less than the size of the list.
+  - The function will make at most size recursive calls, where size is the size of the list xs.
+*)
 
 (* shiftR : int -> 'a list -> 'a list *)
 let shiftR n xs = 
@@ -104,6 +108,11 @@ let shiftR n xs =
   - We get the size of the list xs.
   - We split the list xs into two lists, tail and hEad, where tail contains the first size-(n mod size) elements of xs and head contains the remaining elements.
   - We then join the two lists head and tail to get the shifted list, with head first and then tail.
+*)
+(* The number of recursive calls depends on the value of n. If n is greater than the size of the list, the function will call itself recursively with size-(n mod size) as the new value of n. 
+  This is because shifting n elements to the right is equivalent to shifting size-(n mod size) elements to the right.
+  - The function will keep calling itself recursively until n is less than the size of the list.
+  - The function will make at most size recursive calls, where size is the size of the list xs.
 *)
 
 (* ------------------------------------------------------------------------------------------ *)

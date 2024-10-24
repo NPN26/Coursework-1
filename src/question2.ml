@@ -254,7 +254,7 @@ parseCard "QD";; (* Output - : card = (Queen, Diamond) *)
 
 (* Test Cases : Winner *)
 winner (Some Heart) [(Ace,Heart);(Jack,Spade);(Ten,Diamond);(King,Club)];; (* Output - : int = 0 *)
-winner (Some Spade) [(Ace,Heart);(Jack,Spade);(Ten,Diamond);(King,Club)];; (* Output - : int = 1 *)
+winner (Some Spade) [(Ace,Heart);(King,Heart);(Ten,Diamond);(Queen,Club)];; (* Output - : int = 1 *)
 winner (Some Heart) [(Ace,Heart);(Jack,Spade);(Ten,Diamond);(King,Club);(Three,Heart)];; (* Output - : int = 4 *)
 winner None [(Ace,Heart);(Jack,Spade);(Ten,Diamond);(King,Club)];; (* Output - : int = 3 *)
 
